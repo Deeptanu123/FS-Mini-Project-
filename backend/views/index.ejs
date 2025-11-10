@@ -1,0 +1,20 @@
+<%- include("partials/header") %>
+
+<section class="question-list">
+  <h2>All Questions</h2>
+
+  <% if (questions.length === 0) { %>
+    <p class="empty">No questions available yet. <a href="/add">Add one!</a></p>
+  <% } else { %>
+    <ul>
+      <% questions.forEach(q => { %>
+        <li class="question-card">
+          <h3><%= q.question %></h3>
+          <p><strong>Answer:</strong> <%= q.answer %></p>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</section>
+
+<%- include("partials/footer") %>
